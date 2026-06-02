@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display:flex;
+            justify-content:center; 
+            align-items:center;     
+            height:100vh;
+            margin:0;
+            flex-direction: column;
+            background-color:rgb(27, 17, 20);
+        }
+        img{
+            height:450px;
+            width:300px;
+            margin-bottom:10px;
+        }
+        .Counter{
+            color:rgb(62, 255, 136);
+        }
+    </style>
+</head>
+<body>
+    <div class = "Counter"><p id = "Counter"> YOU HAVE 0 PISTACHIOS!</p></div>
+    <img src = "PIC.jpg">
+    <button id = "Click">CLICK FOR PISTACHIO!</button>
+    <button id = "Upgrade">CLICK HERE TO UPGRADE!(Upgrade Cost = 10)</button>
+</body>
+<script>
+    // Šeit glabājas dati par spēlētāja punktiem, nākamā uzlabojuma cenu un klikšķa spēku.
+    let pistachios = 0
+    let upgradecost = 10
+    let clickvalue = 1
+
+    // Atrod un saglabā mainīgajos HTML elementus, lai JavaScript varētu mainīt to saturu.
+    const counter = document.getElementById("Counter");
+    const btn = document.getElementById("Click");
+    const upgrade = document.getElementById("Upgrade")
+
+    // Šī funkcija pārzīmē tekstu uz ekrāna katru reizi, kad mainās punkti vai cenas.
+    function updateText(){
+        // Slīpās pēdiņas (``) ļauj tekstā pa taisno ievietot mainīgos, izmantojot ${mainīgais} sintaksi.
+        counter.innerHTML = `YOU HAVE ${pistachios} PISTACHIOS!`;
+        upgrade.innerHTML = `CLICK HERE TO UPGRADE!(Upgrade Cost = ${upgradecost})`;
+    }    
+
+    // Reizē, kad tiek nospiesta galvenā poga, punktu skaitam piesaita pašreizējo klikšķa vērtību.
+    btn.addEventListener("click", function(){
+        pistachios += clickvalue; // Piesaita klikšķa jaudu kopējam fistasiju skaitam
+        updateText();             // Atjaunina tekstu uz ekrāna
+    });
+    // Pārbauda, vai spēlētājam pietiek punktu, atskaita tos un palielina klikšķa jaudu un nākamo cenu.
+    upgrade.addEventListener("click", function(){
+        // Nosacījums: Pārbauda, vai spēlētājam ir vienāds vai lielāks fistasiju skaits par uzlabojuma cenu
+        if (pistachios >= upgradecost){
+            pistachios -= upgradecost; // Atņem uzlabojuma cenu no spēlētāja maka
+            upgradecost += 100;        // Palielina nākamā uzlabojuma cenu par 100 punktiem
+            clickvalue ++;             // Palielina klikšķa jaudu (par katru klikšķi saņems par 1 vairāk)
+            updateText();              // Atjaunina tekstu uz ekrāna
+        }
+    })
+</script>
+</html>
